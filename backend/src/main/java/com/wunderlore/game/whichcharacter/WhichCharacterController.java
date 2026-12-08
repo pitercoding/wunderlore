@@ -16,7 +16,12 @@ import com.wunderlore.game.whichcharacter.dto.QuizResultRequest;
 import com.wunderlore.game.whichcharacter.dto.QuizResultResponse;
 
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import com.wunderlore.openapi.BadRequestResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
+@Tag(name = "Which Character Are You?")
 @RestController
 @RequestMapping("/api/games/which-character")
 public class WhichCharacterController {
@@ -29,11 +34,17 @@ public class WhichCharacterController {
         this.scoringService = scoringService;
     }
 
+    @Operation(summary = "List the quiz questions",
+            description = "Returns the 10 questions and their options.")
     @GetMapping("/questions")
     public QuizQuestionsResponse questions() {
         return QuizQuestionsResponse.from(WhichCharacterQuiz.QUESTIONS);
     }
 
+    @Operation(summary = "Get the matching character",
+            description = "Scores the answers and returns the character that matches best. Nothing is stored.")
+    @ApiResponse(responseCode = "200", description = "The character that matches the answers.")
+    @BadRequestResponse
     @PostMapping("/result")
     public QuizResultResponse result(@Valid @RequestBody QuizResultRequest request) {
         return QuizResultResponse.from(scoringService.calculateResult(request.toQuizAnswers()));

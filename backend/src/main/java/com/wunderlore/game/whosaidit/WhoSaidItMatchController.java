@@ -21,10 +21,19 @@ import com.wunderlore.game.whosaidit.dto.MatchResultResponse;
 import com.wunderlore.lore.LoreBacked;
 
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import com.wunderlore.openapi.BadRequestResponse;
+import com.wunderlore.openapi.ConflictResponse;
+import com.wunderlore.openapi.NotFoundResponse;
+import com.wunderlore.openapi.ServiceUnavailableResponse;
+import com.wunderlore.openapi.TooManyRequestsResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 // The competitive Who Said It? mode: a match of ten quotes whose sequence, answers and score the
 // backend owns. The single-round game lives in WhoSaidItController. The client gets the
 // current question, answers it, and learns the correct characters only from the finished result.
+@Tag(name = "Who Said It?")
 @RestController
 @RequestMapping("/api/games/who-said-it/matches")
 @LoreBacked(unavailableDetail = WhoSaidItMatchController.MATCH_UNAVAILABLE_DETAIL, failure = "Match creation failed")
@@ -44,6 +53,11 @@ public class WhoSaidItMatchController {
         this.registry = registry;
     }
 
+    @Operation(summary = "Start a match",
+            description = "Starts a 10-question match and returns the first question.")
+    @ApiResponse(responseCode = "200", description = "The new match and its first question.")
+    @TooManyRequestsResponse
+    @ServiceUnavailableResponse
     @PostMapping
     public MatchQuestionResponse createMatch() {
         String matchId = registry.register(service.createMatch());
@@ -51,11 +65,22 @@ public class WhoSaidItMatchController {
         return MatchQuestionResponse.from(matchId, registry.currentQuestion(matchId));
     }
 
+    @Operation(summary = "Get the current match question",
+            description = "Returns the quote waiting for an answer and its character options.")
+    @ApiResponse(responseCode = "200", description = "The question waiting for an answer.")
+    @NotFoundResponse
+    @ConflictResponse
     @GetMapping("/{matchId}/question")
     public MatchQuestionResponse currentQuestion(@PathVariable String matchId) {
         return MatchQuestionResponse.from(matchId, registry.currentQuestion(matchId));
     }
 
+    @Operation(summary = "Answer the current match question",
+            description = "Sends the chosen character for the current question.")
+    @ApiResponse(responseCode = "200", description = "The result of the answer.")
+    @BadRequestResponse
+    @NotFoundResponse
+    @ConflictResponse
     @PostMapping("/{matchId}/answer")
     public MatchAnswerResponse answer(
             @PathVariable String matchId,
@@ -65,6 +90,11 @@ public class WhoSaidItMatchController {
                 registry.answer(matchId, request.questionNumber(), request.characterId()));
     }
 
+    @Operation(summary = "Get the result of a finished match",
+            description = "Returns the score and the correct character of every question. It is only available once the match is finished.")
+    @ApiResponse(responseCode = "200", description = "The final result of the match.")
+    @NotFoundResponse
+    @ConflictResponse
     @GetMapping("/{matchId}/result")
     public MatchResultResponse result(@PathVariable String matchId) {
         return MatchResultResponse.from(matchId, registry.result(matchId));

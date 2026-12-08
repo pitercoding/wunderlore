@@ -12,7 +12,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import com.wunderlore.openapi.ServiceUnavailableResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
+@Tag(name = "Catalog")
 @RestController
 @RequestMapping("/api/catalog")
 public class ExternalBookController {
@@ -25,6 +30,10 @@ public class ExternalBookController {
         this.theOneApiClient = theOneApiClient;
     }
 
+    @Operation(summary = "List books",
+            description = "Returns the books from The One API.")
+    @ApiResponse(responseCode = "200", description = "The books.")
+    @ServiceUnavailableResponse
     @GetMapping("/books")
     public ExternalBookResponse getBooks() {
         ExternalBookResponse response = theOneApiClient.getBooks();

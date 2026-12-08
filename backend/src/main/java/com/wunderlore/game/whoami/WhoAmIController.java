@@ -19,11 +19,21 @@ import com.wunderlore.game.whoami.dto.ResultResponse;
 import com.wunderlore.game.whoami.dto.RoundResponse;
 
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import com.wunderlore.openapi.BadRequestResponse;
+import com.wunderlore.openapi.ConflictResponse;
+import com.wunderlore.openapi.NotFoundResponse;
+import com.wunderlore.openapi.ServiceUnavailableResponse;
+import com.wunderlore.openapi.TooManyRequestsResponse;
+import com.wunderlore.openapi.UnprocessableResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 // Who Am I? works from curated characters in the project, not from The One API, so it has no
 // @LoreBacked and never depends on the lore data being loaded. The backend owns the sequence and
 // the answers: the client asks for the current round, answers its current clue, and learns who
 // the character was only once the round is over.
+@Tag(name = "Who Am I?")
 @RestController
 @RequestMapping("/api/games/who-am-i/games")
 public class WhoAmIController {
@@ -38,6 +48,13 @@ public class WhoAmIController {
         this.registry = registry;
     }
 
+    @Operation(summary = "Start a game",
+            description = "Starts a 10-round game for a difficulty and returns the first round with its first clue.")
+    @ApiResponse(responseCode = "200", description = "The new game and its first round.")
+    @BadRequestResponse
+    @UnprocessableResponse
+    @TooManyRequestsResponse
+    @ServiceUnavailableResponse
     @PostMapping
     public RoundResponse createGame(@Valid @RequestBody CreateGameRequest request) {
         String gameId = registry.register(service.createGame(request.difficulty()));
@@ -45,11 +62,22 @@ public class WhoAmIController {
         return RoundResponse.from(gameId, registry.currentRound(gameId));
     }
 
+    @Operation(summary = "Get the current round",
+            description = "Returns the clues revealed so far and the four options. It never includes the character.")
+    @ApiResponse(responseCode = "200", description = "The round waiting for an answer.")
+    @NotFoundResponse
+    @ConflictResponse
     @GetMapping("/{gameId}/round")
     public RoundResponse currentRound(@PathVariable String gameId) {
         return RoundResponse.from(gameId, registry.currentRound(gameId));
     }
 
+    @Operation(summary = "Answer the current clue",
+            description = "Sends the chosen option for the current clue. A wrong answer reveals the next clue; a correct one, or the fifth wrong one, ends the round and reveals the character.")
+    @ApiResponse(responseCode = "200", description = "The result of the answer.")
+    @BadRequestResponse
+    @NotFoundResponse
+    @ConflictResponse
     @PostMapping("/{gameId}/answer")
     public AnswerResponse answer(
             @PathVariable String gameId,
@@ -60,6 +88,11 @@ public class WhoAmIController {
                         gameId, request.roundNumber(), request.clueNumber(), request.optionId()));
     }
 
+    @Operation(summary = "Get the result of a finished game",
+            description = "Returns the score and a summary of every round. It is only available once the game is finished.")
+    @ApiResponse(responseCode = "200", description = "The final result of the game.")
+    @NotFoundResponse
+    @ConflictResponse
     @GetMapping("/{gameId}/result")
     public ResultResponse result(@PathVariable String gameId) {
         return ResultResponse.from(gameId, registry.result(gameId));

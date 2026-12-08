@@ -14,7 +14,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Map;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.Parameter;
+import com.wunderlore.openapi.ServiceUnavailableResponse;
 
+@Tag(name = "Catalog")
 @RestController
 @RequestMapping("/api/catalog")
 @LoreBacked(unavailableDetail = ExternalQuoteController.UNAVAILABLE_DETAIL, failure = "Catalog quotes request failed")
@@ -29,10 +35,15 @@ public class ExternalQuoteController {
         this.loreDataService = loreDataService;
     }
 
+    @Operation(summary = "List quotes",
+            description = "Returns a page of film quotes with the name of the character, in the same page format as The One API. A page past the end is empty.")
+    @ApiResponse(responseCode = "200", description = "A page of quotes.")
+    @ApiResponse(responseCode = "400", description = "page is below 1, or limit is outside 1 to 100. The body is the default Spring error, not a problem document.")
+    @ServiceUnavailableResponse
     @GetMapping("/quotes")
     public CatalogQuotePage getQuotes(
-            @RequestParam(defaultValue = "1") @Min(1) int page,
-            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int limit) {
+            @Parameter(description = "Page number, starting at 1.") @RequestParam(defaultValue = "1") @Min(1) int page,
+            @Parameter(description = "Quotes per page, 1 to 100.") @RequestParam(defaultValue = "20") @Min(1) @Max(100) int limit) {
         LoreData data = loreDataService.getData();
 
         // Only the reduced public catalog is ever paginated; the full quote list is not reachable from here.
