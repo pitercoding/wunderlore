@@ -12,19 +12,24 @@
 	<artifactId>wunderlore</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>wunderlore</name>
-	<description/>
-	<url/>
+	<description>REST API of Wunderlore, a Tolkien fan project with five games, a quote catalog and a leaderboard.</description>
+	<url>https://github.com/pitercoding/wunderlore</url>
 	<licenses>
-		<license/>
+		<license>
+			<name>MIT License</name>
+			<url>https://opensource.org/licenses/MIT</url>
+		</license>
 	</licenses>
 	<developers>
-		<developer/>
+		<developer>
+			<name>Piter Gomes</name>
+			<url>https://github.com/pitercoding</url>
+		</developer>
 	</developers>
 	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
+		<connection>scm:git:https://github.com/pitercoding/wunderlore.git</connection>
+		<developerConnection>scm:git:https://github.com/pitercoding/wunderlore.git</developerConnection>
+		<url>https://github.com/pitercoding/wunderlore</url>
 	</scm>
 	<properties>
 		<java.version>21</java.version>
