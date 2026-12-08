@@ -1,0 +1,53 @@
+version: 2
+
+# Weekly update pull requests. Minor and patch updates are grouped into one pull request per
+# ecosystem to keep the noise low; major updates arrive separately so they can be reviewed on
+# their own. The CI workflows run on every pull request, so a broken update is visible before
+# it is merged.
+updates:
+  - package-ecosystem: maven
+    directory: /backend
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(backend)"
+    groups:
+      maven-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(frontend)"
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
+
+  # Base images in backend/Dockerfile.
+  - package-ecosystem: docker
+    directory: /backend
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(docker)"
+
+  # Image versions in compose.yaml (PostgreSQL). Patch and minor updates of the postgres image
+  # are safe; a new major version needs a data migration, so review it before merging.
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(docker)"
