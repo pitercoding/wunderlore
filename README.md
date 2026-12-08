@@ -1,11 +1,13 @@
 # Wunderlore
 
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1.2-6DB33F?logo=springboot&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2.0-6DB33F?logo=springboot&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-16.4.3-000000?logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-19.3.0-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16.5.1-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19.3.1-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white)
+![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1-6BA539?logo=openapiinitiative&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 [![Backend CI](https://github.com/pitercoding/wunderlore/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/pitercoding/wunderlore/actions/workflows/backend-ci.yml)
 [![Frontend CI](https://github.com/pitercoding/wunderlore/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/pitercoding/wunderlore/actions/workflows/frontend-ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -19,27 +21,49 @@
 | | Link |
 | --- | --- |
 | **Live app** | [wunderlore.vercel.app](https://wunderlore.vercel.app/) |
+| **API documentation (Swagger UI)** | [wunderlore-api.onrender.com/swagger-ui/index.html](https://wunderlore-api.onrender.com/swagger-ui/index.html) |
 | **Repository** | [github.com/pitercoding/wunderlore](https://github.com/pitercoding/wunderlore) |
 
 The frontend is hosted on Vercel and the backend on Render. The leaderboard database is PostgreSQL on Neon. The backend and the database both run on free plans, so they can go to sleep when idle. The first request after a quiet period may be slow while they start again.
 
-![Wunderlore home page on desktop, showing the title, the main navigation and the cards for the five games and the quotes](docs/screenshots/home.png)
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Home page with the title, the main navigation and the cards for the games and the quotes](docs/screenshots/home.jpg) | ![Leaderboard overview with the top three results of each Lore Challenge difficulty](docs/screenshots/leaderboard.jpg) |
+| **Home page** | **Leaderboard** |
+| ![A Where in Middle-earth round asking where Cirith Ungol is, with the map below](docs/screenshots/game.jpg) | ![Swagger UI showing the Wunderlore API description and the Lore Challenge endpoints](docs/screenshots/swagger-ui.jpg) |
+| **Where in Middle-earth** | **API documentation** |
+
+The leaderboard on the live app holds fictional demo entries.
 
 ## Table of contents
 
-- [Features](#features)
-- [Games](#games)
-- [Tech stack](#tech-stack)
-- [Architecture](#architecture)
-- [Project structure](#project-structure)
-- [Running locally](#running-locally)
-- [Environment variables](#environment-variables)
-- [Testing](#testing)
-- [Continuous integration](#continuous-integration)
-- [Known limitations](#known-limitations)
-- [Image credits](#image-credits)
-- [Fan project notice](#fan-project-notice)
-- [License](#license)
+- [Wunderlore](#wunderlore)
+  - [Screenshots](#screenshots)
+  - [Table of contents](#table-of-contents)
+  - [Features](#features)
+  - [Games](#games)
+  - [Tech stack](#tech-stack)
+  - [Architecture](#architecture)
+  - [API documentation](#api-documentation)
+  - [Project structure](#project-structure)
+  - [Running locally](#running-locally)
+    - [Prerequisites](#prerequisites)
+    - [1. Get the code](#1-get-the-code)
+    - [2. Configure the environment](#2-configure-the-environment)
+    - [3. Start the backend](#3-start-the-backend)
+    - [4. Start the frontend](#4-start-the-frontend)
+    - [Optional: enable the leaderboard](#optional-enable-the-leaderboard)
+    - [Ports](#ports)
+  - [Environment variables](#environment-variables)
+  - [Testing](#testing)
+  - [Continuous integration](#continuous-integration)
+  - [Known limitations](#known-limitations)
+  - [Image credits](#image-credits)
+  - [Fan project notice](#fan-project-notice)
+  - [License](#license)
+  - [Author](#author)
 
 ## Features
 
@@ -48,6 +72,8 @@ The frontend is hosted on Vercel and the backend on Render. The leaderboard data
 - **Leaderboard**: publish a finished game with a nickname. Each game and difficulty level is ranked separately.
 - **Difficulty levels**: easy, medium and hard in three of the games.
 - **Fair play**: the backend keeps the correct answers and sends them only after you answer.
+- **Documented API**: every endpoint is described in an OpenAPI document with Swagger UI.
+- **Accessibility**: keyboard navigation (including the map), a skip link, visible focus and reduced-motion support.
 - **Friendly errors**: loading states, an error page with a retry button, and a hint when the backend is waking up.
 
 ## Games
@@ -66,20 +92,21 @@ Lore Challenge, Who Am I? and Where in Middle-earth use curated data stored in t
 
 | Area | Technology |
 | --- | --- |
-| **Frontend** | Next.js 16.4.3 (App Router), React 19.3.0, TypeScript 5, CSS Modules |
-| **Backend** | Java 21, Spring Boot 4.1.2, Spring Web MVC, Maven (with the Maven Wrapper) |
+| **Frontend** | Next.js 16.5.1 (App Router), React 19.3.1, TypeScript 6, CSS Modules |
+| **Backend** | Java 21, Spring Boot 4.2.0, Spring Web MVC, Maven (with the Maven Wrapper) |
+| **API documentation** | SpringDoc OpenAPI 3.2.1 and Swagger UI |
 | **Data** | PostgreSQL 18, Spring Data JPA, Flyway migrations (used only by the leaderboard) |
 | **External data** | The One API, called by the backend |
-| **Testing** | JUnit and Spring Boot test support (backend), Vitest and Testing Library (frontend) |
+| **Testing** | JUnit, Spring Boot test support and Testcontainers (backend), Vitest and Testing Library (frontend) |
 | **Linting** | ESLint with `eslint-config-next` |
-| **Infrastructure** | Docker and Docker Compose, GitHub Actions, Vercel (frontend), Render (backend), Neon (production PostgreSQL) |
+| **Infrastructure** | Docker and Docker Compose, GitHub Actions, Dependabot, Vercel (frontend), Render (backend), Neon (production PostgreSQL) |
 
 ## Architecture
 
 ```text
-Browser ──▶ Next.js frontend (Vercel) ──▶ Spring Boot API (Render) ──▶ The One API
+Browser ──> Next.js frontend (Vercel) ──> Spring Boot API (Render) ──> The One API
                                                   │
-                                                  └──▶ PostgreSQL (leaderboard only)
+                                                  └──> PostgreSQL (leaderboard only)
                                                        local: Docker · production: Neon
 ```
 
@@ -87,32 +114,49 @@ Browser ──▶ Next.js frontend (Vercel) ──▶ Spring Boot API (Render) �
 - The backend holds the game rules and the correct answers. Game state lives in memory and is never saved. Only a published result is stored.
 - PostgreSQL is optional. It is turned on with `WUNDERLORE_PERSISTENCE_ENABLED=true`. While it is off, every game still works and the leaderboard answers `503`.
 - Game creation and leaderboard publishing have simple in-memory rate limits.
+- Errors are returned as `application/problem+json` (RFC 9457).
 - The backend and frontend tests share JSON files in [`contracts/`](contracts), so both sides are checked against the same API shape.
+
+## API documentation
+
+The backend describes its own API with OpenAPI 3.1, generated from the controllers by SpringDoc.
+
+| What | Where (live) | Where (local) |
+| --- | --- | --- |
+| Swagger UI | [`/swagger-ui/index.html`](https://wunderlore-api.onrender.com/swagger-ui/index.html) | `http://localhost:8080/swagger-ui/index.html` |
+| OpenAPI document (JSON) | [`/v3/api-docs`](https://wunderlore-api.onrender.com/v3/api-docs) | `http://localhost:8080/v3/api-docs` |
+
+Every endpoint has a summary, a tag, its parameters, the success response and the error responses it can return. A test fails if an endpoint is added without them, so the documentation stays in step with the API. Swagger UI lets you try the endpoints, but a request to the live API creates a real game in memory and is rate limited.
 
 ## Project structure
 
 ```text
 wunderlore/
-├── .github/workflows/   # Backend CI and Frontend CI
-├── backend/             # Spring Boot API
+├── .github/
+│   ├── workflows/           # Backend CI and Frontend CI
+│   ├── dependabot.yml       # Weekly dependency updates
+│   └── PULL_REQUEST_TEMPLATE.md
+├── backend/                 # Spring Boot API
 │   ├── src/main/java/com/wunderlore/
 │   │   ├── client/theone/   # The One API client
 │   │   ├── controller/      # Quotes, books and health endpoints
 │   │   ├── game/            # The five games
 │   │   ├── lore/            # Lore data loading
+│   │   ├── openapi/         # API documentation settings and error annotations
 │   │   ├── persistence/     # Switch for the database layer
 │   │   └── ranking/         # Leaderboard
 │   ├── src/main/resources/  # Configuration, curated data, Flyway migrations
 │   └── Dockerfile
-├── contracts/           # Shared JSON fixtures for API tests
-├── frontend/            # Next.js app
-│   ├── public/images/   # Scene images and credits
+├── contracts/               # Shared JSON fixtures for API tests
+├── docs/screenshots/        # Images used in this README
+├── frontend/                # Next.js app
+│   ├── public/images/       # Scene images and credits
 │   └── src/
-│       ├── app/         # Pages (home, games, quotes, leaderboard)
-│       ├── components/  # Shared UI components
-│       └── lib/         # API client functions, ranking and SEO helpers
-├── compose.yaml         # Local PostgreSQL (and the backend container)
-├── .env.example         # Backend and Docker Compose settings
+│       ├── app/             # Pages (home, games, quotes, leaderboard)
+│       ├── components/      # Shared UI components
+│       └── lib/             # API client functions, ranking and SEO helpers
+├── compose.yaml             # Local PostgreSQL (and the backend container)
+├── .env.example             # Backend and Docker Compose settings
 └── LICENSE
 ```
 
@@ -162,6 +206,8 @@ The backend listens on port **8080**. To check it, open [localhost:8080/health](
 {"status":"UP"}
 ```
 
+The API documentation is at [localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html).
+
 With the default settings the backend starts **without a database**. All five games work. The leaderboard answers `503`.
 
 ### 4. Start the frontend
@@ -188,6 +234,8 @@ The frontend runs on port **3000**. Open [localhost:3000](http://localhost:3000)
 
    It listens on host port **5433**. The default `DB_URL` in `.env.example` already points to it.
 4. Start (or restart) the backend. Flyway creates the leaderboard table when it starts.
+
+If persistence is enabled in `.env` but PostgreSQL is not running, the backend does not start.
 
 ### Ports
 
@@ -231,7 +279,9 @@ npx next typegen && npx tsc --noEmit
 npm run build
 ```
 
-Backend tests do not need a database or a The One API token.
+- Backend tests do not need a database or a The One API token, and they ignore your local `.env`, so they give the same result on every machine.
+- The tests that use a real PostgreSQL (Testcontainers) need Docker and are skipped when no Docker daemon is available.
+- A backend test checks that every endpoint is documented in the OpenAPI document.
 
 ## Continuous integration
 
@@ -240,12 +290,19 @@ Two GitHub Actions workflows run on pushes and pull requests to `main`:
 - [Backend CI](.github/workflows/backend-ci.yml): sets up Java 21 and runs `./mvnw verify`.
 - [Frontend CI](.github/workflows/frontend-ci.yml): sets up Node.js and runs `npm ci`, lint, type check, tests and build.
 
+Other repository settings:
+
+- **Dependabot** opens weekly update pull requests for Maven, npm, GitHub Actions and Docker.
+- **The `main` branch is protected**: changes go through a pull request, both CI checks must pass, force pushes and deletion are blocked, and pull requests are merged with squash.
+- A [pull request template](.github/PULL_REQUEST_TEMPLATE.md) asks for a summary, the motivation, the implementation and the testing.
+
 ## Known limitations
 
 - A game in progress is kept in memory only. It is lost if the backend restarts, and it expires 30 minutes after it starts (10 minutes for a single Who Said It? round). Published leaderboard results are different: they are saved in PostgreSQL and are not lost.
 - There are no user accounts. The leaderboard uses nicknames only.
 - Quotes and Who Said It? depend on The One API and its token.
 - The backend (Render) and the database (Neon) run on free plans. The first request after being idle can be slow.
+- The API documentation is public, like the API itself.
 
 ## Image credits
 
@@ -257,4 +314,10 @@ Wunderlore is an unofficial fan project. It is not affiliated with, endorsed or 
 
 ## License
 
-The source code is licensed under the [MIT License](LICENSE). Copyright (c) 2026 Piter Gomes.
+The source code is licensed under the [MIT License](LICENSE).
+
+## Author
+
+**Piter Gomes** — Computer Science Student & Full-Stack Developer
+
+[Email](mailto:piterg.bio@gmail.com) | [LinkedIn](https://www.linkedin.com/in/piter-gomes-4a39281a1/) | [GitHub](https://github.com/pitercoding) | [Portfolio](https://portfolio-pitergomes.vercel.app/)
