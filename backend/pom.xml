@@ -104,6 +104,16 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<systemPropertyVariables>
+						<!-- The tests must not read the developer's root .env (for example one that turns persistence on while PostgreSQL is stopped), so they behave the same locally and in CI, where no .env exists. A system property outranks springdotenv.directory in application.properties, and a directory without a .env file is ignored. -->
+						<springdotenv.directory>${project.build.directory}/no-dotenv</springdotenv.directory>
+					</systemPropertyVariables>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 
