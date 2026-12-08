@@ -603,6 +603,11 @@
 }
 
 .playLink {
+    /* The padding grows the touch target to 44px tall; the negative margin gives the space back,
+       so the layout does not move. */
+    display: inline-block;
+    margin: -0.75rem -0.5rem;
+    padding: 0.75rem 0.5rem;
     color: var(--color-accent-text);
     text-underline-offset: 0.2em;
 }
@@ -620,6 +625,9 @@
 }
 
 .fullLink {
+    /* Same trick as .playLink: a 44px touch target without changing the layout. */
+    margin: -0.75rem -0.5rem;
+    padding: 0.75rem 0.5rem;
     color: var(--color-accent-text);
     font-size: var(--text-sm);
     text-underline-offset: 0.2em;

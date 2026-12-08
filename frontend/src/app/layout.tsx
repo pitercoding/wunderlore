@@ -9,6 +9,7 @@ import {
   SITE_URL,
 } from "@/lib/seo/site";
 import SiteFooter from "@/components/SiteFooter/SiteFooter";
+import SkipLink from "@/components/SkipLink/SkipLink";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable}`}
     >
       <body>
+        <SkipLink />
         {children}
         <SiteFooter />
       </body>

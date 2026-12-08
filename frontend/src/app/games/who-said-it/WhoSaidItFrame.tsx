@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import SceneNav from "@/components/SceneNav/SceneNav";
 import styles from "./WhoSaidItFrame.module.css";
+import { MAIN_CONTENT_ID } from "@/components/SkipLink/SkipLink";
 
 interface WhoSaidItFrameProps {
     title: string;
@@ -43,7 +44,7 @@ export default function WhoSaidItFrame({
 
             <SceneNav compact={compactNav} />
 
-            <main className={styles.main}>
+            <main id={MAIN_CONTENT_ID} className={styles.main}>
                 <header className={styles.hero}>
                     <p className={styles.badge}>
                         <span className={styles.badgeDot} aria-hidden="true" />

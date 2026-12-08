@@ -1,0 +1,21 @@
+/* Hidden off-screen until it receives focus. The colors are the page's foreground and background
+   swapped, so the link keeps its contrast in the light and the dark theme, over any scene. */
+.skipLink {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    color: var(--color-background);
+    background: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skipLink:focus {
+    transform: translateY(0);
+}

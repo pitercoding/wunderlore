@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import NotFound from "./not-found";
+import NotFound, { metadata } from "./not-found";
 
 describe("NotFound", () => {
     it("explains the missing page and links back to the home page", () => {
@@ -15,6 +15,10 @@ describe("NotFound", () => {
 
         expect(screen.getByText("Error 404")).toBeInTheDocument();
         expect(screen.queryByText("Explore Middle-earth")).not.toBeInTheDocument();
+    });
+
+    it("has its own tab title instead of repeating the home page's", () => {
+        expect(metadata.title).toBe("Page not found");
     });
 
     it("keeps the site navigation", () => {
