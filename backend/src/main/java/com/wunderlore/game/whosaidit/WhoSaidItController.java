@@ -17,7 +17,16 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import com.wunderlore.openapi.BadRequestResponse;
+import com.wunderlore.openapi.ConflictResponse;
+import com.wunderlore.openapi.NotFoundResponse;
+import com.wunderlore.openapi.ServiceUnavailableResponse;
+import com.wunderlore.openapi.TooManyRequestsResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
+@Tag(name = "Who Said It?")
 @RestController
 @RequestMapping("/api/games/who-said-it/rounds")
 @LoreBacked(unavailableDetail = WhoSaidItController.ROUND_UNAVAILABLE_DETAIL, failure = "Game round generation failed")
@@ -39,6 +48,11 @@ public class WhoSaidItController {
                 this.roundRegistry = roundRegistry;
         }
 
+        @Operation(summary = "Create a single round",
+                description = "Creates one round: a quote and its character options.")
+        @ApiResponse(responseCode = "200", description = "The new round.")
+        @TooManyRequestsResponse
+        @ServiceUnavailableResponse
         @PostMapping
         public WhoSaidItRoundResponse createRound() {
                 WhoSaidItRound round = whoSaidItService.generateRound();
@@ -47,6 +61,12 @@ public class WhoSaidItController {
                 return WhoSaidItRoundResponse.from(roundId, round);
         }
 
+        @Operation(summary = "Answer a single round",
+                description = "Sends the chosen character. A round can be answered once and expires after 10 minutes.")
+        @ApiResponse(responseCode = "200", description = "The result of the answer.")
+        @BadRequestResponse
+        @NotFoundResponse
+        @ConflictResponse
         @PostMapping("/{roundId}/answer")
         public WhoSaidItAnswerResponse answer(
                         @PathVariable String roundId,
