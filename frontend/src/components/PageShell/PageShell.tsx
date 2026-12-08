@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { MAIN_CONTENT_ID } from "@/components/SkipLink/SkipLink";
 import styles from "./PageShell.module.css";
 
 interface PageShellProps extends ComponentProps<"main"> {
@@ -17,5 +18,5 @@ export default function PageShell({
         .filter(Boolean)
         .join(" ");
 
-    return <main className={classes} {...rest} />;
+    return <main id={MAIN_CONTENT_ID} className={classes} {...rest} />;
 }

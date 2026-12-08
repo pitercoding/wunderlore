@@ -3,6 +3,7 @@ import Image from "next/image";
 import SceneNav from "@/components/SceneNav/SceneNav";
 import CharacterSymbol from "./characterSymbols";
 import styles from "./WhichCharacterFrame.module.css";
+import { MAIN_CONTENT_ID } from "@/components/SkipLink/SkipLink";
 
 interface WhichCharacterFrameProps {
     // The hero (badge, title, notebook spread). Omitted on the result, which owns the <h1>.
@@ -49,7 +50,7 @@ export default function WhichCharacterFrame({
 
             <SceneNav compact={compactNav} />
 
-            <main className={styles.main}>
+            <main id={MAIN_CONTENT_ID} className={styles.main}>
                 {title && (
                     <header className={spread ? `${styles.hero} ${styles.heroSpread}` : styles.hero}>
                         <div className={styles.heroText}>

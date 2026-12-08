@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import SceneNav from "@/components/SceneNav/SceneNav";
 import styles from "./WhereInMiddleEarthFrame.module.css";
+import { MAIN_CONTENT_ID } from "@/components/SkipLink/SkipLink";
 
 interface WhereInMiddleEarthFrameProps {
     title: string;
@@ -34,7 +35,7 @@ export default function WhereInMiddleEarthFrame({
 
             <SceneNav />
 
-            <main className={styles.main}>
+            <main id={MAIN_CONTENT_ID} className={styles.main}>
                 <header className={compact ? `${styles.hero} ${styles.heroCompact}` : styles.hero}>
                     <p className={styles.badge}>
                         <span className={styles.badgeDot} aria-hidden="true" />
