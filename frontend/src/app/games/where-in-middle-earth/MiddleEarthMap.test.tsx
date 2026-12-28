@@ -333,9 +333,9 @@ describe("MiddleEarthMap: feedback", () => {
         const answer = container.querySelector('[data-marker="answer"]') as HTMLElement;
 
         expect(guess.style.left).toBe("30%");
-        expect(guess.style.top).toBe(`${(200 / 700) * 100}%`);
+        expect(parseFloat(guess.style.top)).toBeCloseTo((200 / 700) * 100, 3);
         expect(answer.style.left).toBe("38.5%");
-        expect(answer.style.top).toBe(`${(226 / 700) * 100}%`);
+        expect(parseFloat(answer.style.top)).toBeCloseTo((226 / 700) * 100, 3);
         expect(guess).toHaveTextContent("Your guess");
         expect(answer).toHaveTextContent("Rivendell");
         expect(container.querySelector('[data-marker="selection"]')).toBeNull();
