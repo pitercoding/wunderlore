@@ -1,2 +1,3 @@
 /mvnw text eol=lf
-*.cmd text eol=crlf
+# Stored as committed (CRLF): the Maven Wrapper and Dependabot write it that way.
+*.cmd -text
